@@ -6,24 +6,47 @@ function Book(title, author, pages, read) {
     this.pages = pages;
     this.read = read;
     this.info = function() {
-      let s = " ";
-      this.read = read ? "read" : "not yet read";
-      s += this.title + " by " + this.author + ", " + this.pages + " pages, " + this.read;
-      return s;
-    }
+      return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "read" : "not yet read"}`;
+    };
   }
 
   
-  function addBookToLibrary(title, author, pages, read) {
-    myLibrary.push(new Book(title, author, pages, read));
-  }
+function addBookToLibrary(title, author, pages, read) {
+  myLibrary.push(new Book(title, author, pages, read));
+}
+
+
+  
+
+  
+function displayBook() {
 
   const container = document.querySelector(".container");
-  const bookTitle = document.querySelector(".title");
-  const author = document.querySelector(".author");
 
+    myLibrary.forEach(book => {
+      const newBook = document.createElement("div");
+      container.appendChild(newBook);
+      newBook.setAttribute("class", "card");
+
+      const author = document.createElement("div");
+      newBook.appendChild(author);
+      author.setAttribute("class", "author");
+
+      const bookTitle = document.createElement("div");
+      newBook.appendChild(bookTitle);
+      bookTitle.setAttribute("class", "title");
+
+
+      author.textContent = book.author;
+      bookTitle.textContent = book.title;
+    });
+  }
+
+  addBookToLibrary("The bobbit", "JK Token", "3", true);
+  
   document.addEventListener("DOMContentLoaded", () => {
-    addBookToLibrary("The bobbit", "JK Token", "3", true);
+    console.log(myLibrary);
+    displayBook();
   });
 
   
