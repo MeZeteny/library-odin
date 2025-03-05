@@ -46,11 +46,11 @@ function displayBook(i) {
   
   document.addEventListener("DOMContentLoaded", () => {
     
+    const addModal = document.querySelector(".appendBook");
     const addBtn = document.querySelector(".add");
+
     addBtn.addEventListener("click", () => {
-      addBookToLibrary("The bobbit", "JK Token", "3", true);
-      console.log(myLibrary);
-      console.log("Im pressed");
+      addModal.showModal();
       displayBook(i);
       i++;
     });
