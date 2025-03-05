@@ -1,13 +1,66 @@
+body, html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; 
+    min-height: 100vh;
+    height: auto;
+}
+
 .container {
     display: grid;
-    gap: 20%;
-    grid-template-columns: 10% 10% 10% 10%;
+    column-gap: 20%;
+    row-gap: 10%;
+    grid-template-columns: 20% 20% 20%;
+    padding: 32px;
+    background-color: #4d55cc;
+    position: relative;
+    min-height: 100vh;
+    height: auto;
 }
 
 .card {
     border-style: solid;
-    height: 300px;
+    height: 400px;
+    background: #8B0000;
+    color: white;
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+header {
+    background-color: #211C84;
+    color: #B5A8D5;
+    display: flex;
+    padding: 0 32px;
+    justify-content: space-between;
+    margin: 0;
+    align-items: center;
+}
+
+.add {
+    width: 20%;
+    height: 40px;
+    border-radius: 32px;
+    border-style: solid;
+    border-color: #B5A8D5;
+    color: #B5A8D5;
+    font-weight: 700;
+    background-color: #7A73D1;
+    cursor: pointer;
+}
+
+.add:hover {
+    background-color: #B5A8D5;
+    color: #7A73D1;
 }
