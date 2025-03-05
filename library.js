@@ -16,37 +16,44 @@ function addBookToLibrary(title, author, pages, read) {
 }
 
 
-  
+let i = 0;
 
   
-function displayBook() {
+function displayBook(i) {
 
   const container = document.querySelector(".container");
 
-    myLibrary.forEach(book => {
-      const newBook = document.createElement("div");
-      container.appendChild(newBook);
-      newBook.setAttribute("class", "card");
+  let currentBook = myLibrary[i];
 
-      const author = document.createElement("div");
-      newBook.appendChild(author);
-      author.setAttribute("class", "author");
+  const newBook = document.createElement("div");
+  container.appendChild(newBook);
+  newBook.setAttribute("class", "card");
 
-      const bookTitle = document.createElement("div");
-      newBook.appendChild(bookTitle);
-      bookTitle.setAttribute("class", "title");
+  const author = document.createElement("div");
+  newBook.appendChild(author);
+  author.setAttribute("class", "author");
+
+  const bookTitle = document.createElement("div");
+  newBook.appendChild(bookTitle);
+  bookTitle.setAttribute("class", "title");
 
 
-      author.textContent = book.author;
-      bookTitle.textContent = book.title;
-    });
-  }
+  author.textContent = currentBook.author;
+  bookTitle.textContent = currentBook.title;
+}
 
-  addBookToLibrary("The bobbit", "JK Token", "3", true);
+  
   
   document.addEventListener("DOMContentLoaded", () => {
-    console.log(myLibrary);
-    displayBook();
+    
+    const addBtn = document.querySelector(".add");
+    addBtn.addEventListener("click", () => {
+      addBookToLibrary("The bobbit", "JK Token", "3", true);
+      console.log(myLibrary);
+      console.log("Im pressed");
+      displayBook(i);
+      i++;
+    });
   });
 
   
