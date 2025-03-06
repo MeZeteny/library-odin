@@ -37,9 +37,18 @@ function displayBook(i) {
   newBook.appendChild(bookTitle);
   bookTitle.setAttribute("class", "title");
 
+  const bookPages = document.createElement("div");
+  newBook.appendChild(bookPages);
+  bookPages.setAttribute("class", "pages");
+
+  const readCheck = document.createElement("input");
+  newBook.appendChild(readCheck);
+  readCheck.setAttribute("type", "checkbox");
 
   author.textContent = currentBook.author;
   bookTitle.textContent = currentBook.title;
+  bookPages.textContent = currentBook.pages + " pages";
+  readCheck.checked = currentBook.read;
 }
 
   
