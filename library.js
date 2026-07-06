@@ -1,20 +1,24 @@
 const myLibrary = [];
 
-function Book(title, author, pages, read, id) {
+class Book {
+    constructor(title, author, pages, read, id) {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
     this.id = id;
-    this.info = function() {
-      return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "read" : "not yet read"}`;
-    };
   }
 
+  info() {
+      return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? "read" : "not yet read"}`;
+    };
+
+}
   
 function addBookToLibrary(title, author, pages, read, id) {
   myLibrary.push(new Book(title, author, pages, read, id));
 }
+
 
 let i = 0;
   
@@ -51,6 +55,7 @@ function displayBook() {
   const deleteBtn = document.createElement("button");
   newBook.appendChild(deleteBtn);
   deleteBtn.setAttribute("class", "deleteBtn");
+  deleteBtn.innerHTML = "Delete book";
 
   author.textContent = currentBook.author;
   bookTitle.textContent = currentBook.title;

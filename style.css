@@ -64,3 +64,12 @@ header {
     background-color: #B5A8D5;
     color: #7A73D1;
 }
+
+.deleteBtn {
+    height: 10%;
+    width: 30%;
+    color: white;
+    background-color: #211C84;
+    border: 0;
+    border-radius: 16px;
+}
